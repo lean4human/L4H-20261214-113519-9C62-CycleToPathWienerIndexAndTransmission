@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "transmission",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → Even n →\n    ∀ (root gone : Fin n) (distinct : root ≠ gone),\n      let b := (cycleGraph n).dist root gone\n      let small := deleteVertices (cycleGraph n) {gone}\n      let remains : {v : Fin n // v ∉ ({gone} : Finset (Fin n))} := ⟨root,by simpa using distinct⟩\n      nCycleRootTransmission n root = n^2/4 ∧\n      2*(∑ v, small.dist remains v) = b*(b-1)+(n-b-1)*(n-b) ∧\n      (doubledWiener (cycleGraph n) : ℤ) - doubledWiener small =\n        2*((n : ℤ)^3/8 - (n.choose 3 : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+  "reading": {
+    "en": {
+      "contribution": "These cycle and path quantities supply the local input for the deletion construction.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "These cycle and path quantities supply the local input for the deletion construction.",
+      "statement": "In an even cycle of order at least four, the root transmission is $n^2/4$. Deleting a distinct vertex at distance $b$ gives root transmission $(b(b-1)+(n-b-1)(n-b))/2$. The cycle Wiener index minus the resulting path Wiener index is $n^3/8-\\binom{n}{3}$.",
+      "title": "Transmission and Wiener-index change for a cycle-to-path deletion"
+    },
+    "zh": {
+      "contribution": "这些圈与路的距离量给删点构造提供所需数据。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这些圈与路的距离量给删点构造提供所需数据。",
+      "statement": "在阶至少为四的偶圈中，根到各顶点的距离和为 $n^2/4$。删去与根距离为 $b$ 的不同顶点后，该距离和为 $(b(b-1)+(n-b-1)(n-b))/2$。原圈与所得路的维纳指数之差为 $n^3/8-\\binom{n}{3}$。",
+      "title": "偶圈删点成路时的距离和与维纳指数变化"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C62-CycleToPathWienerIndexAndTransmission",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "In an even cycle of order at least four, the root transmission is $n^2/4$. Deleting a distinct vertex at distance $b$ gives root transmission $(b(b-1)+(n-b-1)(n-b))/2$. The cycle Wiener index minus the resulting path Wiener index is $n^3/8-\\binom{n}{3}$.",
+      "correspondence": "These cycle and path quantities supply the local input for the deletion construction.",
+      "definitions": "The source parameters and closed formulas use the same cycle size, deletion position and number of branches as the written constructions.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-s9bs5eHGUMsptV-rW-EoZ2XoyB8hzNI1k8ZESUMpFJc",
+      "scope": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
+      "source_statement": "transmission"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+    "reviewer": "site-review-s9bs5eHGUMsptV-rW-EoZ2XoyB8hzNI1k8ZESUMpFJc",
+    "source_sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
+    "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+    "sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac"
+  },
+  "source_digest": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
+  "sources": {
+    "README.md": {
+      "sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef deleteVertices {n : ℕ} (G : SimpleGraph (Fin n)) (removed : Finset (Fin n)) :\n    SimpleGraph {v : Fin n // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\nnoncomputable def nCycleRootTransmission (n : ℕ) (v : Fin n) : ℕ := ∑ w, (cycleGraph n).dist v w\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → Even n →\n    ∀ (root gone : Fin n) (distinct : root ≠ gone),\n      let b := (cycleGraph n).dist root gone\n      let small := deleteVertices (cycleGraph n) {gone}\n      let remains : {v : Fin n // v ∉ ({gone} : Finset (Fin n))} := ⟨root,by simpa using distinct⟩\n      nCycleRootTransmission n root = n^2/4 ∧\n      2*(∑ v, small.dist remains v) = b*(b-1)+(n-b-1)*(n-b) ∧\n      (doubledWiener (cycleGraph n) : ℤ) - doubledWiener small =\n        2*((n : ℤ)^3/8 - (n.choose 3 : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d"
+  },
+  "target_id": "proposition"
+}

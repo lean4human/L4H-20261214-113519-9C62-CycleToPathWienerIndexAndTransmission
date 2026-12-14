@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "四圈删邻点后根在三顶点路径端点，删对点时根在中间，两种边界符合公式",
+      "clause": "source-claim",
+      "conclusion": "同时给出旧根传输、新根传输的二倍值，以及圈到路径的指数差",
+      "definitions": "b 是圈内最短距离，删除以诱导子图表示。第三式用双倍距离和在整数上计算差",
+      "dependencies": "使用循环图距离、诱导图及自然数组合数。删除顶点后路径有 n 减一顶点",
+      "hypotheses": "偶数条件保证根的圈上传输为 n 平方除四。根与删点不相同所以根保留",
+      "nonvacuity": "四圈本身已满足阶数与奇偶要求，第二条能区分删邻点和删对点",
+      "quantifiers": "量化每个偶数圈阶 n 至少四和任意互异的根与删点",
+      "scope_and_credit": "第一页定义传输，第三页式一和式三给出这三个式子。双倍计数保持精确等式",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d11dd832e9ca1a51e7b57ea03d3e1ef670a832efaf937ef163bc62964d5d55a2",
+  "repository": "lean4human/L4H-20261214-113519-9C62-CycleToPathWienerIndexAndTransmission",
+  "reviewer_operation": "site-review-s9bs5eHGUMsptV-rW-EoZ2XoyB8hzNI1k8ZESUMpFJc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "量化每个偶数圈阶 n 至少四和任意互异的根与删点。b 是圈内最短距离，删除以诱导子图表示。第三式用双倍距离和在整数上计算差。偶数条件保证根的圈上传输为 n 平方除四。根与删点不相同所以根保留。同时给出旧根传输、新根传输的二倍值，以及圈到路径的指数差。四圈删邻点后根在三顶点路径端点，删对点时根在中间，两种边界符合公式。四圈本身已满足阶数与奇偶要求，第二条能区分删邻点和删对点。使用循环图距离、诱导图及自然数组合数。删除顶点后路径有 n 减一顶点。第一页定义传输，第三页式一和式三给出这三个式子。双倍计数保持精确等式",
+  "source_digest": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
+  "target_id": "proposition"
+}
