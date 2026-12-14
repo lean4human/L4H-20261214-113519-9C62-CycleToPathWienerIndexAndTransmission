@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C62-CycleToPathWienerIndexAndTransmission",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d",
+      "source": {
+        "revision": "8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+        "path": "README.md",
+        "sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "In an even cycle of order at least four, the root transmission is $n^2/4$. Deleting a distinct vertex at distance $b$ gives root transmission $(b(b-1)+(n-b-1)(n-b))/2$. The cycle Wiener index minus the resulting path Wiener index is $n^3/8-\\binom{n}{3}$.",
+          "title": "Transmission and Wiener-index change for a cycle-to-path deletion",
+          "value": "These cycle and path quantities supply the local input for the deletion construction."
+        },
+        "zh": {
+          "statement": "在阶至少为四的偶圈中，根到各顶点的距离和为 $n^2/4$。删去与根距离为 $b$ 的不同顶点后，该距离和为 $(b(b-1)+(n-b-1)(n-b))/2$。原圈与所得路的维纳指数之差为 $n^3/8-\\binom{n}{3}$。",
+          "title": "偶圈删点成路时的距离和与维纳指数变化",
+          "value": "这些圈与路的距离量给删点构造提供所需数据。"
+        }
+      }
+    }
+  }
 }
