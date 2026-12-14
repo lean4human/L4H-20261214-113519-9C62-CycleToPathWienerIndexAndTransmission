@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d",
-      "source": {
-        "revision": "8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
-        "path": "README.md",
-        "sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "In an even cycle of order at least four, the root transmission is $n^2/4$. Deleting a distinct vertex at distance $b$ gives root transmission $(b(b-1)+(n-b-1)(n-b))/2$. The cycle Wiener index minus the resulting path Wiener index is $n^3/8-\\binom{n}{3}$.",
@@ -35,7 +23,43 @@
           "title": "偶圈删点成路时的距离和与维纳指数变化",
           "value": "这些圈与路的距离量给删点构造提供所需数据。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "In an even cycle of order at least four, the root transmission is $n^2/4$. Deleting a distinct vertex at distance $b$ gives root transmission $(b(b-1)+(n-b-1)(n-b))/2$. The cycle Wiener index minus the resulting path Wiener index is $n^3/8-\\binom{n}{3}$.",
+          "correspondence": "These cycle and path quantities supply the local input for the deletion construction.",
+          "definitions": "The source parameters and closed formulas use the same cycle size, deletion position and number of branches as the written constructions.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-s9bs5eHGUMsptV-rW-EoZ2XoyB8hzNI1k8ZESUMpFJc",
+          "scope": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
+          "source_statement": "transmission"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "fec7e5fdd68ade2c552e8501a3f021c2b80a212fb9aad819c839fbfa1a8d211b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d11dd832e9ca1a51e7b57ea03d3e1ef670a832efaf937ef163bc62964d5d55a2"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+        "reviewer": "site-review-s9bs5eHGUMsptV-rW-EoZ2XoyB8hzNI1k8ZESUMpFJc",
+        "source_sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac",
+        "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 3, Section 4, Equation 1 and cycle contribution in Equation 3",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "8a59d3cf9fe158f7017d01b30d3ba77dc316586b",
+        "sha256": "522cefafd15981ccee9e7ece1c8614539a7700c89bca8d8cfbfe06e3119159ac"
+      },
+      "state": "ready",
+      "target_digest": "15e2c8112f79068d134b1a769881aef3495a57e86310c60075b955563433302d"
     }
   }
 }
